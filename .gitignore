@@ -1,0 +1,17 @@
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Development server & sandbox caches
+.superpowers/
+node_modules/
+.env
+.env.*
+
+# Agent tooling directories
+.agents/
+.gemini/
+
+# External references and client documentation (containing large PDFs)
+docs/
