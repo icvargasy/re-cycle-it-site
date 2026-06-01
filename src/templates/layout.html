@@ -74,6 +74,11 @@
           targetSegments = targetSegments.slice(1);
         }
 
+        // Strip trailing 'index.html' if present
+        if (targetSegments.length > 0 && targetSegments[targetSegments.length - 1] === 'index.html') {
+          targetSegments.pop();
+        }
+
         // Re-build clean destination path
         let base = repoSegment;
         if (lang !== 'en') {
@@ -106,6 +111,7 @@
     
     <nav class="nav-menu" aria-label="Main Navigation">
       <a href="{{NAV_LINK_HOME}}" class="nav-item {{NAV_ACTIVE_HOME}}">{{navHome}}</a>
+      <a href="{{NAV_LINK_ABOUT}}" class="nav-item {{NAV_ACTIVE_ABOUT}}">{{navAbout}}</a>
       <a href="{{NAV_LINK_JOIN}}" class="nav-item {{NAV_ACTIVE_JOIN}}">{{navJoin}}</a>
       <a href="{{NAV_LINK_CONTACT}}" class="nav-item {{NAV_ACTIVE_CONTACT}}">{{navContact}}</a>
       <a href="{{NAV_LINK_JOIN}}" class="wire-button btn-nav-cta">{{navBtnJoin}}</a>
@@ -124,14 +130,33 @@
         </svg>
       </button>
 
-      <!-- Language Selector -->
+      <!-- Language Selector Dropdown -->
       <div class="lang-selector">
-        <a href="{{LANG_LINK_EN}}" class="lang-btn {{LANG_ACTIVE_EN}}" onclick="localStorage.setItem('lang', 'en')">EN</a>
-        <a href="{{LANG_LINK_DE}}" class="lang-btn {{LANG_ACTIVE_DE}}" onclick="localStorage.setItem('lang', 'de')">DE</a>
-        <a href="{{LANG_LINK_FR}}" class="lang-btn {{LANG_ACTIVE_FR}}" onclick="localStorage.setItem('lang', 'fr')">FR</a>
-        <a href="{{LANG_LINK_IT}}" class="lang-btn {{LANG_ACTIVE_IT}}" onclick="localStorage.setItem('lang', 'it')">IT</a>
+        <details class="lang-dropdown">
+          <summary class="lang-dropdown-trigger">
+            <span class="active-lang-text">{{LANG}}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="dropdown-chevron" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+          </summary>
+          <div class="lang-dropdown-menu">
+            <a href="{{LANG_LINK_EN}}" class="lang-dropdown-item {{LANG_ACTIVE_EN}}" onclick="localStorage.setItem('lang', 'en')">EN</a>
+            <a href="{{LANG_LINK_DE}}" class="lang-dropdown-item {{LANG_ACTIVE_DE}}" onclick="localStorage.setItem('lang', 'de')">DE</a>
+            <a href="{{LANG_LINK_FR}}" class="lang-dropdown-item {{LANG_ACTIVE_FR}}" onclick="localStorage.setItem('lang', 'fr')">FR</a>
+            <a href="{{LANG_LINK_IT}}" class="lang-dropdown-item {{LANG_ACTIVE_IT}}" onclick="localStorage.setItem('lang', 'it')">IT</a>
+          </div>
+        </details>
       </div>
     </div>
+
+    <!-- Mobile Hamburger Toggle -->
+    <button class="nav-toggle-btn" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="menu-icon">
+        <line x1="4" y1="12" x2="20" y2="12" class="line-mid"></line>
+        <line x1="4" y1="6" x2="20" y2="6" class="line-top"></line>
+        <line x1="4" y1="18" x2="20" y2="18" class="line-bot"></line>
+      </svg>
+    </button>
   </header>
 
   <!-- Main Content Container -->
@@ -152,6 +177,7 @@
       <h4 class="footer-heading">{{footerLinksTitle}}</h4>
       <div class="footer-links">
         <a href="{{NAV_LINK_HOME}}">{{navHome}}</a>
+        <a href="{{NAV_LINK_ABOUT}}">{{navAbout}}</a>
         <a href="{{NAV_LINK_JOIN}}">{{navJoin}}</a>
         <a href="{{NAV_LINK_CONTACT}}">{{navContact}}</a>
       </div>
@@ -167,6 +193,23 @@
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
     }
+
+    function toggleMenu() {
+      const nav = document.querySelector('.wire-nav');
+      const btn = document.querySelector('.nav-toggle-btn');
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      
+      nav.classList.toggle('nav-open');
+      btn.setAttribute('aria-expanded', !isExpanded);
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const details = document.querySelector('.lang-dropdown');
+      if (details && details.hasAttribute('open') && !details.contains(event.target)) {
+        details.removeAttribute('open');
+      }
+    });
   </script>
 </body>
 </html>

@@ -36,15 +36,19 @@ def test_build_outputs_exist() -> None:
     # Define all expected output files
     expected_files = [
         "index.html",
+        "about/index.html",
         "join/index.html",
         "contact/index.html",
         "de/index.html",
+        "de/about/index.html",
         "de/join/index.html",
         "de/contact/index.html",
         "fr/index.html",
+        "fr/about/index.html",
         "fr/join/index.html",
         "fr/contact/index.html",
         "it/index.html",
+        "it/about/index.html",
         "it/join/index.html",
         "it/contact/index.html",
         "assets/style.css",
@@ -75,6 +79,15 @@ def test_html_lang_and_metadata() -> None:
         soup = BeautifulSoup(f.read(), "html.parser")
         assert soup.html.get("lang") == "fr"
         assert "Rejoindre l'échange" in soup.title.string
+
+    # Check Italian About Page
+    with open("it/about/index.html", "r", encoding="utf-8") as f:
+        soup = BeautifulSoup(f.read(), "html.parser")
+        assert soup.html.get("lang") == "it"
+        assert "Chi siamo" in soup.title.string
+        meta_desc = soup.find("meta", attrs={"name": "description"})
+        assert meta_desc is not None
+        assert "SIA 430" in meta_desc.get("content")
 
 
 def test_relative_asset_paths() -> None:
@@ -170,3 +183,39 @@ def test_bento_grid_and_icons() -> None:
         assert len(svgs) >= 4
         for svg in svgs:
             assert svg.get("stroke-width") == "1.5"
+
+
+def test_editorial_and_disclaimer() -> None:
+    """Verifies that the compiled homepage and about page contain the editorial narrative and disclaimer."""
+    build.compile_pages()
+
+    # Check root index.html
+    with open("index.html", "r", encoding="utf-8") as f:
+        soup = BeautifulSoup(f.read(), "html.parser")
+        section = soup.find("section", class_="home-compliance-mission-section")
+        assert section is not None
+        
+        # Verify presence of numbers 01, 02, 03
+        numbers = [span.text.strip() for span in section.find_all(class_="editorial-number")]
+        assert numbers == ["01", "02", "03"]
+        
+        # Verify disclaimer text
+        disclaimer = section.find(class_="disclaimer-text")
+        assert disclaimer is not None
+        assert "independent market discovery" in disclaimer.text
+
+    # Check root about/index.html
+    with open("about/index.html", "r", encoding="utf-8") as f:
+        soup = BeautifulSoup(f.read(), "html.parser")
+        section = soup.find("section", class_="about-editorial-section")
+        assert section is not None
+        
+        # Verify no card style exists (no bento-grid / bento-card inside content section)
+        assert section.find(class_="bento-grid") is None
+        assert section.find(class_="bento-card") is None
+        
+        # Verify disclaimer
+        disclaimer = section.find(class_="disclaimer-text")
+        assert disclaimer is not None
+        assert "independent market discovery" in disclaimer.text
+

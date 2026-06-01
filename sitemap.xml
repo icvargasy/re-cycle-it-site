@@ -34,6 +34,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://re-cycle-it.ch/"/>
   </url>
   <url>
+    <loc>https://re-cycle-it.ch/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://re-cycle-it.ch/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://re-cycle-it.ch/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://re-cycle-it.ch/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://re-cycle-it.ch/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://re-cycle-it.ch/about/"/>
+  </url>
+  <url>
+    <loc>https://re-cycle-it.ch/de/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://re-cycle-it.ch/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://re-cycle-it.ch/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://re-cycle-it.ch/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://re-cycle-it.ch/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://re-cycle-it.ch/about/"/>
+  </url>
+  <url>
+    <loc>https://re-cycle-it.ch/fr/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://re-cycle-it.ch/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://re-cycle-it.ch/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://re-cycle-it.ch/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://re-cycle-it.ch/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://re-cycle-it.ch/about/"/>
+  </url>
+  <url>
+    <loc>https://re-cycle-it.ch/it/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://re-cycle-it.ch/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://re-cycle-it.ch/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://re-cycle-it.ch/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://re-cycle-it.ch/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://re-cycle-it.ch/about/"/>
+  </url>
+  <url>
     <loc>https://re-cycle-it.ch/join/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://re-cycle-it.ch/join/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://re-cycle-it.ch/de/join/"/>

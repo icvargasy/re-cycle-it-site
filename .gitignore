@@ -23,9 +23,11 @@ __pycache__/
 
 # Compiled HTML Pages & Assets (Model 2 Deployment)
 /index.html
+/about/
 /join/
 /contact/
 /de/
 /fr/
 /it/
 /assets/style.css
+

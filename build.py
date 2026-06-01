@@ -78,7 +78,7 @@ def generate_sitemap(base_dir: str) -> None:
         base_dir: The base directory of the project where sitemap.xml will be written.
     """
     languages = ["en", "de", "fr", "it"]
-    pages = ["index", "join", "contact"]
+    pages = ["index", "about", "join", "contact"]
     base_url = "https://re-cycle-it.ch"
 
     sitemap_lines = [
@@ -153,7 +153,7 @@ def compile_pages() -> None:
     with open(layout_path, "r", encoding="utf-8") as f:
         layout_tmpl = f.read()
 
-    pages = ["index", "join", "contact"]
+    pages = ["index", "about", "join", "contact"]
     languages = ["en", "de", "fr", "it"]
 
     for lang in languages:
@@ -177,9 +177,11 @@ def compile_pages() -> None:
             # Assemble dynamic nav links for layout
             nav_links = {
                 "NAV_LINK_HOME": get_relative_url(lang, page, lang, "index"),
+                "NAV_LINK_ABOUT": get_relative_url(lang, page, lang, "about"),
                 "NAV_LINK_JOIN": get_relative_url(lang, page, lang, "join"),
                 "NAV_LINK_CONTACT": get_relative_url(lang, page, lang, "contact"),
                 "NAV_ACTIVE_HOME": "active" if page == "index" else "",
+                "NAV_ACTIVE_ABOUT": "active" if page == "about" else "",
                 "NAV_ACTIVE_JOIN": "active" if page == "join" else "",
                 "NAV_ACTIVE_CONTACT": "active" if page == "contact" else "",
             }
