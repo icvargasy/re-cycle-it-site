@@ -16,6 +16,12 @@ node_modules/
 # External references and client documentation (containing large PDFs)
 docs/
 
+# Strategic planning docs — not for public consumption
+PRODUCT.md
+DESIGN.md
+gemini.md
+specs/
+
 # Python Virtual Environment & Caches
 .venv/
 __pycache__/
