@@ -71,6 +71,13 @@
             <input type="radio" name="entry.1211494461" value="Independent Professional/Hobbyist" class="sr-only" />
             <span id="optProfile4">{{optProfile4}}</span>
           </label>
+          <div class="radio-option-wrapper">
+            <label class="radio-option" id="profile-opt-other">
+              <input type="radio" name="entry.1211494461" value="__other_option__" class="sr-only" />
+              <span>{{optOther}}</span>
+            </label>
+            <input type="text" name="entry.1211494461.other_option_response" class="wire-input other-input" placeholder="{{phOther}}" style="display: none;" />
+          </div>
         </div>
       </fieldset>
 
@@ -82,7 +89,10 @@
 
       <!-- Primary Objective -->
       <fieldset class="form-group">
-        <legend class="fieldset-legend">{{lblObjective}}</legend>
+        <legend class="fieldset-legend">
+          {{lblObjective}}
+          <span class="preselected-badge" id="badge-objective" style="display: none;">{{badgePreselected}}</span>
+        </legend>
         <div class="radio-group">
           <label class="radio-option selected" id="optSell">
             <input type="radio" name="entry.478622118" value="I have equipment to move: (I want to sell, donate, or recycle surplus assets)." class="sr-only" checked />
@@ -96,12 +106,22 @@
             <input type="radio" name="entry.478622118" value="I provide expertise: (I offer testing, logistics, or refurbishment services)." class="sr-only" />
             <span id="optObjective3">{{optObjective3}}</span>
           </label>
+          <div class="radio-option-wrapper">
+            <label class="radio-option" id="optObjectiveOther">
+              <input type="radio" name="entry.478622118" value="__other_option__" class="sr-only" />
+              <span>{{optOther}}</span>
+            </label>
+            <input type="text" name="entry.478622118.other_option_response" class="wire-input other-input" placeholder="{{phOther}}" style="display: none;" />
+          </div>
         </div>
       </fieldset>
 
       <!-- Technology Sectors -->
       <fieldset class="form-group">
-        <legend class="fieldset-legend">{{lblSectors}}</legend>
+        <legend class="fieldset-legend">
+          {{lblSectors}}
+          <span class="preselected-badge" id="badge-sector" style="display: none;">{{badgePreselected}}</span>
+        </legend>
         <div class="checkbox-group">
           <label class="checkbox-option">
             <input type="checkbox" name="entry.293278068" value="Solar Energy (Panels, Inverters, Racking)" checked class="checkbox-input" />
@@ -115,6 +135,13 @@
             <input type="checkbox" name="entry.293278068" value="Power Electronics (Inverters, Machinery parts)" class="checkbox-input" />
             <span id="chkSector3">{{chkSector3}}</span>
           </label>
+          <div class="checkbox-option-wrapper">
+            <label class="checkbox-option" id="sector-opt-other">
+              <input type="checkbox" name="entry.293278068" value="__other_option__" class="checkbox-input" />
+              <span>{{optOther}}</span>
+            </label>
+            <input type="text" name="entry.293278068.other_option_response" class="wire-input other-input" placeholder="{{phOther}}" style="display: none;" />
+          </div>
         </div>
       </fieldset>
 
@@ -134,29 +161,46 @@
             <input type="radio" name="entry.199896061" value="Industrial Scale: (High-volume or recurring utility-scale streams)." class="sr-only" />
             <span id="optScale3">{{optScale3}}</span>
           </label>
+          <div class="radio-option-wrapper">
+            <label class="radio-option" id="scale-opt-other">
+              <input type="radio" name="entry.199896061" value="__other_option__" class="sr-only" />
+              <span>{{optOther}}</span>
+            </label>
+            <input type="text" name="entry.199896061.other_option_response" class="wire-input other-input" placeholder="{{phOther}}" style="display: none;" />
+          </div>
         </div>
       </fieldset>
 
       <!-- Hurdles -->
       <fieldset class="form-group">
-        <legend class="fieldset-legend">{{lblHurdle}}</legend>
-        <div class="radio-group">
-          <label class="radio-option selected" id="hurdle-opt-1">
-            <input type="radio" name="entry.1983809061" value="Discovery: I can't find a reliable buyer or seller for my specific needs." class="sr-only" checked />
+        <legend class="fieldset-legend">
+          {{lblHurdle}}
+          <span class="preselected-badge" id="badge-hurdle" style="display: none;">{{badgePreselected}}</span>
+        </legend>
+        <div class="checkbox-group">
+          <label class="checkbox-option">
+            <input type="checkbox" name="entry.1983809061" value="Discovery: I can't find a reliable buyer or seller for my specific needs." class="checkbox-input" />
             <span id="optHurdle1">{{optHurdle1}}</span>
           </label>
-          <label class="radio-option" id="hurdle-opt-2">
-            <input type="radio" name="entry.1983809061" value="Verification: I don't know if the used equipment is reliable." class="sr-only" />
+          <label class="checkbox-option">
+            <input type="checkbox" name="entry.1983809061" value="Verification: I don't know if the used equipment is reliable." class="checkbox-input" />
             <span id="optHurdle2">{{optHurdle2}}</span>
           </label>
-          <label class="radio-option" id="hurdle-opt-3">
-            <input type="radio" name="entry.1983809061" value="Logistics: Moving heavy/fragile assets is too expensive or complex." class="sr-only" />
+          <label class="checkbox-option">
+            <input type="checkbox" name="entry.1983809061" value="Logistics: Moving heavy/fragile assets is too expensive or complex." class="checkbox-input" />
             <span id="optHurdle3">{{optHurdle3}}</span>
           </label>
-          <label class="radio-option" id="hurdle-opt-4">
-            <input type="radio" name="entry.1983809061" value="Regulation: I am unsure about legal compliance or warranty status." class="sr-only" />
+          <label class="checkbox-option">
+            <input type="checkbox" name="entry.1983809061" value="Regulation: I am unsure about legal compliance or warranty status." class="checkbox-input" />
             <span id="optHurdle4">{{optHurdle4}}</span>
           </label>
+          <div class="checkbox-option-wrapper">
+            <label class="checkbox-option" id="hurdle-opt-other">
+              <input type="checkbox" name="entry.1983809061" value="__other_option__" class="checkbox-input" />
+              <span>{{optOther}}</span>
+            </label>
+            <input type="text" name="entry.1983809061.other_option_response" class="wire-input other-input" placeholder="{{phOther}}" style="display: none;" />
+          </div>
         </div>
       </fieldset>
 
@@ -188,9 +232,14 @@
 </div>
 
 <script>
-  // URL Intent pre-selection
-  (function() {
+  /**
+   * Parses URL query parameters and pre-selects form fields accordingly.
+   * Supports intent, sector, and hurdle selections.
+   */
+  function preselectFormFromUrl() {
     const params = new URLSearchParams(window.location.search);
+    
+    // 1. Handle primary intent (objectives)
     const intent = params.get('intent');
     if (intent) {
       const optionId = intent === 'sell' ? 'optSell' : (intent === 'buy' ? 'optBuy' : (intent === 'expertise' ? 'optExpertise' : null));
@@ -200,17 +249,120 @@
           const input = targetRadio.querySelector('input[type="radio"]');
           if (input) {
             input.checked = true;
-            // Update selected classes manually
             const fieldset = targetRadio.closest('fieldset');
             fieldset.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
             targetRadio.classList.add('selected');
+            
+            // Show badge
+            const badge = document.getElementById('badge-objective');
+            if (badge) badge.style.display = 'inline-block';
           }
         }
       }
     }
-  })();
 
-  // Option visual selection toggles
+    // 2. Handle technology sector selection
+    const sector = params.get('sector');
+    if (sector) {
+      const sectorCheckboxes = document.querySelectorAll('input[name="entry.293278068"]');
+      sectorCheckboxes.forEach(checkbox => {
+        checkbox.checked = false; // reset defaults
+      });
+
+      let targetValue = '';
+      if (sector === 'solar') {
+        targetValue = 'Solar Energy (Panels, Inverters, Racking)';
+      } else if (sector === 'battery') {
+        targetValue = 'E-Mobility (Batteries, Motors, E-bike tech)';
+      } else if (sector === 'electronics') {
+        targetValue = 'Power Electronics (Inverters, Machinery parts)';
+      }
+
+      if (targetValue) {
+        const targetCheckbox = Array.from(sectorCheckboxes).find(cb => cb.value === targetValue);
+        if (targetCheckbox) {
+          targetCheckbox.checked = true;
+          
+          // Show badge
+          const badge = document.getElementById('badge-sector');
+          if (badge) badge.style.display = 'inline-block';
+        }
+      }
+    }
+
+    // 3. Handle hurdle selection (compliance highlight)
+    const hurdle = params.get('hurdle');
+    if (hurdle === 'compliance') {
+      const hurdleCheckboxes = document.querySelectorAll('input[name="entry.1983809061"]');
+      const targetCheckbox = Array.from(hurdleCheckboxes).find(cb => cb.value.startsWith('Regulation'));
+      if (targetCheckbox) {
+        targetCheckbox.checked = true;
+        
+        // Show badge
+        const badge = document.getElementById('badge-hurdle');
+        if (badge) badge.style.display = 'inline-block';
+      }
+    }
+  }
+
+  /**
+   * Sets up event handlers to toggle visibility of specification fields for 'Other' options.
+   */
+  function setupOtherOptionsHandler() {
+    // 1. Radio Options 'Other' toggle
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const fieldset = this.closest('fieldset');
+        const otherInputs = fieldset.querySelectorAll('.other-input');
+        
+        otherInputs.forEach(input => {
+          input.style.display = 'none';
+          input.required = false;
+        });
+
+        if (this.value === '__other_option__' && this.checked) {
+          const wrapper = this.closest('.radio-option-wrapper');
+          if (wrapper) {
+            const otherInput = wrapper.querySelector('.other-input');
+            if (otherInput) {
+              otherInput.style.display = 'block';
+              otherInput.required = true;
+              otherInput.focus();
+            }
+          }
+        }
+      });
+    });
+
+    // 2. Checkbox Options 'Other' toggle
+    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        if (this.value === '__other_option__') {
+          const wrapper = this.closest('.checkbox-option-wrapper');
+          if (wrapper) {
+            const otherInput = wrapper.querySelector('.other-input');
+            if (otherInput) {
+              if (this.checked) {
+                otherInput.style.display = 'block';
+                otherInput.required = true;
+                otherInput.focus();
+              } else {
+                otherInput.style.display = 'none';
+                otherInput.required = false;
+                otherInput.value = '';
+              }
+            }
+          }
+        }
+      });
+    });
+  }
+
+  // Run initializers
+  preselectFormFromUrl();
+  setupOtherOptionsHandler();
+
+  // Option visual selection toggles for custom radios
   document.querySelectorAll('.radio-option input[type="radio"]').forEach(radio => {
     radio.addEventListener('change', function() {
       const fieldset = this.closest('fieldset');
@@ -253,6 +405,9 @@
     });
   });
 
+  /**
+   * Resets form UI state and shows form again for retry.
+   */
   function retrySubmit() {
     errorCard.style.display = 'none';
     form.style.display = 'flex';

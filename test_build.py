@@ -48,6 +48,8 @@ def test_build_outputs_exist() -> None:
         "it/join/index.html",
         "it/contact/index.html",
         "assets/style.css",
+        "sitemap.xml",
+        "robots.txt",
     ]
 
     for file_path in expected_files:

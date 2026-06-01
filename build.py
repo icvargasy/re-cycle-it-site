@@ -71,6 +71,72 @@ def load_translations(path: str) -> Dict[str, Dict[str, str]]:
         raise err
 
 
+def generate_sitemap(base_dir: str) -> None:
+    """Generates a multilingual sitemap.xml with hreflang alternate links.
+
+    Args:
+        base_dir: The base directory of the project where sitemap.xml will be written.
+    """
+    languages = ["en", "de", "fr", "it"]
+    pages = ["index", "join", "contact"]
+    base_url = "https://re-cycle-it.ch"
+
+    sitemap_lines = [
+        '<?xml version="1.0" encoding="utf-8" standalone="yes"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+    ]
+
+    for page in pages:
+        for lang in languages:
+            # Calculate canonical URL for this language page combination
+            if lang == "en":
+                if page == "index":
+                    loc_url = f"{base_url}/"
+                else:
+                    loc_url = f"{base_url}/{page}/"
+            else:
+                if page == "index":
+                    loc_url = f"{base_url}/{lang}/"
+                else:
+                    loc_url = f"{base_url}/{lang}/{page}/"
+
+            sitemap_lines.append("  <url>")
+            sitemap_lines.append(f"    <loc>{loc_url}</loc>")
+
+            # Add alternate language links (hreflang)
+            for alt_lang in languages:
+                if alt_lang == "en":
+                    if page == "index":
+                        alt_url = f"{base_url}/"
+                    else:
+                        alt_url = f"{base_url}/{page}/"
+                else:
+                    if page == "index":
+                        alt_url = f"{base_url}/{alt_lang}/"
+                    else:
+                        alt_url = f"{base_url}/{alt_lang}/{page}/"
+
+                sitemap_lines.append(f'    <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{alt_url}"/>')
+
+            # Add x-default pointing to English version
+            if page == "index":
+                default_url = f"{base_url}/"
+            else:
+                default_url = f"{base_url}/{page}/"
+            sitemap_lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{default_url}"/>')
+
+            sitemap_lines.append("  </url>")
+
+    sitemap_lines.append("</urlset>")
+    sitemap_content = "\n".join(sitemap_lines)
+
+    sitemap_file = os.path.join(base_dir, "sitemap.xml")
+    with open(sitemap_file, "w", encoding="utf-8") as f:
+        f.write(sitemap_content)
+    print("Generated: sitemap.xml")
+
+
 def compile_pages() -> None:
     """Compiles page templates into static HTML pages in root and subdirectories."""
     # Ensure source paths are resolved relative to build.py location
@@ -187,6 +253,15 @@ def compile_pages() -> None:
     dest_css = os.path.join(dest_css_dir, "style.css")
     shutil.copy2(src_css, dest_css)
     print("Copied: assets/style.css")
+
+    # Generate sitemap.xml
+    generate_sitemap(base_dir)
+
+    # Copy robots.txt to root
+    src_robots = os.path.join(src_dir, "robots.txt")
+    if os.path.exists(src_robots):
+        shutil.copy2(src_robots, os.path.join(base_dir, "robots.txt"))
+        print("Copied: robots.txt")
 
 
 if __name__ == "__main__":

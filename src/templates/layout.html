@@ -6,6 +6,22 @@
   <title>{{TITLE}}</title>
   <meta name="description" content="{{META_DESCRIPTION}}">
   
+  <!-- JSON-LD Structured Data for SEO/GEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "re-cycle-it",
+      "url": "https://re-cycle-it.ch",
+      "logo": "https://re-cycle-it.ch/assets/logo.png",
+      "description": "B2B circular tech exchange static portal for Swiss clean energy hardware.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "CH"
+      }
+    }
+  </script>
+  
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{RELATIVE_PATH}}/assets/favicon.png">
 
@@ -99,8 +115,13 @@
       <!-- Theme Switcher -->
       <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark mode">
         <!-- SVG icons for light/dark state -->
-        <span class="theme-icon sun-icon">☀️</span>
-        <span class="theme-icon moon-icon">🌙</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="theme-icon sun-icon">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="theme-icon moon-icon">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
       </button>
 
       <!-- Language Selector -->

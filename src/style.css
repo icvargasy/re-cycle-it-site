@@ -190,8 +190,9 @@ p {
 }
 
 .nav-item.active {
-  color: var(--accent);
-  background-color: var(--selected-bg);
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+  font-weight: 700;
 }
 
 .nav-controls {
@@ -240,9 +241,25 @@ p {
 }
 
 .btn-nav-cta {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid var(--text-primary);
   height: 34px;
   padding: 0 0.85rem;
   font-size: 0.8rem;
+  transition: all 0.2s var(--transition-timing);
+}
+
+.btn-nav-cta:hover {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+  transform: translateY(-1px);
+  opacity: 1;
+}
+
+.btn-nav-cta:active {
+  transform: translateY(0) scale(0.98);
 }
 
 /* Theme Selector Styling */
@@ -256,7 +273,6 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
   transition: all 0.2s var(--transition-timing);
 }
 
@@ -264,6 +280,17 @@ p {
   border-color: var(--accent);
   background: var(--bg-tertiary);
   transform: translateY(-1px);
+}
+
+.theme-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-secondary);
+  transition: color var(--transition-speed) var(--transition-timing);
+}
+
+.theme-toggle-btn:hover .theme-icon {
+  color: var(--text-primary);
 }
 
 .sun-icon { display: block; }
@@ -426,11 +453,18 @@ p {
   transition: border-color var(--transition-speed) var(--transition-timing),
               transform var(--transition-speed) var(--transition-timing),
               background-color var(--transition-speed) var(--transition-timing);
+  text-decoration: none;
+  color: inherit;
 }
 
 .bento-card:hover {
   border-color: var(--accent);
   transform: translateY(-2px); /* Snappy micro translate */
+}
+
+.bento-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .col-span-1 {
@@ -572,21 +606,18 @@ p {
 }
 
 .fieldset-legend {
-  font-size: 0.725rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.08em; /* Swiss Technical/Architectural wide track kicker */
-  margin-bottom: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
   padding: 0;
 }
 
 .form-group label {
-  font-size: 0.725rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
 }
 
 /* Crisp Technical Input Fields */
@@ -605,6 +636,12 @@ p {
   height: 44px;
   padding: 0 1rem;
   width: 100%;
+}
+
+.other-input {
+  margin-top: 0.5rem;
+  height: 38px;
+  font-size: 0.875rem !important;
 }
 
 .select-input {
@@ -734,6 +771,22 @@ p {
   font-size: 0.725rem;
   color: var(--accent);
   font-style: italic;
+}
+
+.preselected-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--selected-bg);
+  border: 1px solid var(--selected-border);
+  padding: 0.15rem 0.45rem;
+  border-radius: 9999px;
+  margin-left: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+  line-height: 1;
 }
 
 .btn-submit {
