@@ -1,0 +1,260 @@
+<div class="form-page-container">
+  <div class="form-header-section">
+    <h1 class="form-page-title">{{joinTitle}}</h1>
+    <p class="form-page-subtitle">{{joinSubtitle}}</p>
+  </div>
+
+  <div class="wire-portal">
+    <!-- Success Message Container (hidden by default) -->
+    <div id="success-message" class="form-status-card success-card" style="display: none;" role="alert">
+      <div class="status-icon-wrapper success-icon-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="status-icon">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 class="status-title">Submission Successful</h2>
+      <p class="status-text">Thank you for joining the re-cycle-it exchange network. Our team will review your requirements and reach out within 2 business days.</p>
+      <a href="{{NAV_LINK_HOME}}" class="wire-button btn-primary">Return to Homepage</a>
+    </div>
+
+    <!-- Error Message Container (hidden by default) -->
+    <div id="error-message" class="form-status-card error-card" style="display: none;" role="alert">
+      <div class="status-icon-wrapper error-icon-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="status-icon">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 class="status-title">Submission Failed</h2>
+      <p class="status-text">We encountered an issue submitting your details. Please check your connection and try again.</p>
+      <button class="wire-button btn-primary" onclick="retrySubmit()">Try Again</button>
+    </div>
+
+    <!-- Loading Spinner Container (hidden by default) -->
+    <div id="loading-spinner" class="form-status-card loading-card" style="display: none;">
+      <div class="spinner"></div>
+      <p class="status-text">Submitting your details to the exchange...</p>
+    </div>
+
+    <!-- Main Intake Form -->
+    <form id="intake-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfHXTHrEtz8S6JT-PSIy8hxLFBhlRy5rLPMf2ADBvtbP9mcuw/formResponse" method="POST">
+      <!-- Email Address -->
+      <div class="form-group">
+        <label for="joinEmail">{{lblEmail}}</label>
+        <input type="email" id="joinEmail" name="emailAddress" class="wire-input" placeholder="{{joinEmail}}" required />
+      </div>
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="joinFullName">{{lblFullName}}</label>
+        <input type="text" id="joinFullName" name="entry.1559659760" class="wire-input" placeholder="{{joinFullName}}" />
+      </div>
+
+      <!-- Profile Type -->
+      <fieldset class="form-group">
+        <legend class="fieldset-legend">{{lblProfileType}}</legend>
+        <div class="radio-group">
+          <label class="radio-option selected" id="profile-opt-1">
+            <input type="radio" name="entry.1211494461" value="Small Business / Installer / Startup" class="sr-only" checked />
+            <span id="optProfile1">{{optProfile1}}</span>
+          </label>
+          <label class="radio-option" id="profile-opt-2">
+            <input type="radio" name="entry.1211494461" value="Industrial / Corporate Enterprise" class="sr-only" />
+            <span id="optProfile2">{{optProfile2}}</span>
+          </label>
+          <label class="radio-option" id="profile-opt-3">
+            <input type="radio" name="entry.1211494461" value="NGO / Non-Profit Organization" class="sr-only" />
+            <span id="optProfile3">{{optProfile3}}</span>
+          </label>
+          <label class="radio-option" id="profile-opt-4">
+            <input type="radio" name="entry.1211494461" value="Independent Professional/Hobbyist" class="sr-only" />
+            <span id="optProfile4">{{optProfile4}}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Location -->
+      <div class="form-group">
+        <label for="joinLoc">{{lblLocation}}</label>
+        <input type="text" id="joinLoc" name="entry.523732618" class="wire-input" placeholder="{{joinLoc}}" />
+      </div>
+
+      <!-- Primary Objective -->
+      <fieldset class="form-group">
+        <legend class="fieldset-legend">{{lblObjective}}</legend>
+        <div class="radio-group">
+          <label class="radio-option selected" id="optSell">
+            <input type="radio" name="entry.478622118" value="I have equipment to move: (I want to sell, donate, or recycle surplus assets)." class="sr-only" checked />
+            <span id="optObjective1">{{optObjective1}}</span>
+          </label>
+          <label class="radio-option" id="optBuy">
+            <input type="radio" name="entry.478622118" value="I am looking for equipment: (I want to buy verified, pre-owned components)." class="sr-only" />
+            <span id="optObjective2">{{optObjective2}}</span>
+          </label>
+          <label class="radio-option" id="optExpertise">
+            <input type="radio" name="entry.478622118" value="I provide expertise: (I offer testing, logistics, or refurbishment services)." class="sr-only" />
+            <span id="optObjective3">{{optObjective3}}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Technology Sectors -->
+      <fieldset class="form-group">
+        <legend class="fieldset-legend">{{lblSectors}}</legend>
+        <div class="checkbox-group">
+          <label class="checkbox-option">
+            <input type="checkbox" name="entry.293278068" value="Solar Energy (Panels, Inverters, Racking)" checked class="checkbox-input" />
+            <span id="chkSector1">{{chkSector1}}</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="entry.293278068" value="E-Mobility (Batteries, Motors, E-bike tech)" class="checkbox-input" />
+            <span id="chkSector2">{{chkSector2}}</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="entry.293278068" value="Power Electronics (Inverters, Machinery parts)" class="checkbox-input" />
+            <span id="chkSector3">{{chkSector3}}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Scale -->
+      <fieldset class="form-group">
+        <legend class="fieldset-legend">{{lblScale}}</legend>
+        <div class="radio-group">
+          <label class="radio-option selected" id="scale-opt-1">
+            <input type="radio" name="entry.199896061" value="Residential/Small Scale: (Single units or small residential projects)." class="sr-only" checked />
+            <span id="optScale1">{{optScale1}}</span>
+          </label>
+          <label class="radio-option" id="scale-opt-2">
+            <input type="radio" name="entry.199896061" value="Professional/Commercial Scale: (Periodic batches for business use)." class="sr-only" />
+            <span id="optScale2">{{optScale2}}</span>
+          </label>
+          <label class="radio-option" id="scale-opt-3">
+            <input type="radio" name="entry.199896061" value="Industrial Scale: (High-volume or recurring utility-scale streams)." class="sr-only" />
+            <span id="optScale3">{{optScale3}}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Hurdles -->
+      <fieldset class="form-group">
+        <legend class="fieldset-legend">{{lblHurdle}}</legend>
+        <div class="radio-group">
+          <label class="radio-option selected" id="hurdle-opt-1">
+            <input type="radio" name="entry.1983809061" value="Discovery: I can't find a reliable buyer or seller for my specific needs." class="sr-only" checked />
+            <span id="optHurdle1">{{optHurdle1}}</span>
+          </label>
+          <label class="radio-option" id="hurdle-opt-2">
+            <input type="radio" name="entry.1983809061" value="Verification: I don't know if the used equipment is reliable." class="sr-only" />
+            <span id="optHurdle2">{{optHurdle2}}</span>
+          </label>
+          <label class="radio-option" id="hurdle-opt-3">
+            <input type="radio" name="entry.1983809061" value="Logistics: Moving heavy/fragile assets is too expensive or complex." class="sr-only" />
+            <span id="optHurdle3">{{optHurdle3}}</span>
+          </label>
+          <label class="radio-option" id="hurdle-opt-4">
+            <input type="radio" name="entry.1983809061" value="Regulation: I am unsure about legal compliance or warranty status." class="sr-only" />
+            <span id="optHurdle4">{{optHurdle4}}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Asset Details -->
+      <div class="form-group">
+        <label for="joinAssetDetails">{{lblAssetDetails}}</label>
+        <div class="form-tip-wrapper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tip-icon" aria-hidden="true">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8c0 1 .3 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+            <line x1="9" y1="18" x2="15" y2="18"/>
+            <line x1="10" y1="22" x2="14" y2="22"/>
+          </svg>
+          <span id="dynamicTip" class="form-tip-text">{{dynamicTip}}</span>
+        </div>
+        <textarea id="joinAssetDetails" name="entry.325561163" class="wire-textarea" rows="3" placeholder="{{joinAssetDetails}}"></textarea>
+      </div>
+
+      <!-- Notification Consent -->
+      <div class="form-group consent-group">
+        <label class="checkbox-option consent-label">
+          <input type="checkbox" name="entry.549314706" value="Notify me when the Re-Cycle-It goes live!" checked class="checkbox-input" />
+          <span id="lblNotify">{{lblNotify}}</span>
+        </label>
+      </div>
+
+      <button type="submit" id="btnJoinSubmit" class="wire-button btn-primary btn-submit">{{btnJoinSubmit}}</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // URL Intent pre-selection
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const intent = params.get('intent');
+    if (intent) {
+      const optionId = intent === 'sell' ? 'optSell' : (intent === 'buy' ? 'optBuy' : (intent === 'expertise' ? 'optExpertise' : null));
+      if (optionId) {
+        const targetRadio = document.getElementById(optionId);
+        if (targetRadio) {
+          const input = targetRadio.querySelector('input[type="radio"]');
+          if (input) {
+            input.checked = true;
+            // Update selected classes manually
+            const fieldset = targetRadio.closest('fieldset');
+            fieldset.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+            targetRadio.classList.add('selected');
+          }
+        }
+      }
+    }
+  })();
+
+  // Option visual selection toggles
+  document.querySelectorAll('.radio-option input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      const fieldset = this.closest('fieldset');
+      fieldset.querySelectorAll('.radio-option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      if (this.checked) {
+        this.closest('.radio-option').classList.add('selected');
+      }
+    });
+  });
+
+  // Handle Form Submission silently via Fetch with mode: 'no-cors'
+  const form = document.getElementById('intake-form');
+  const loader = document.getElementById('loading-spinner');
+  const successCard = document.getElementById('success-message');
+  const errorCard = document.getElementById('error-message');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    form.style.display = 'none';
+    loader.style.display = 'flex';
+    errorCard.style.display = 'none';
+
+    const formData = new FormData(form);
+
+    fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      mode: 'no-cors'
+    })
+    .then(() => {
+      loader.style.display = 'none';
+      successCard.style.display = 'flex';
+    })
+    .catch((err) => {
+      console.error('Submission error:', err);
+      loader.style.display = 'none';
+      errorCard.style.display = 'flex';
+    });
+  });
+
+  function retrySubmit() {
+    errorCard.style.display = 'none';
+    form.style.display = 'flex';
+  }
+</script>

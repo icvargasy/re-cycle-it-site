@@ -15,3 +15,17 @@ node_modules/
 
 # External references and client documentation (containing large PDFs)
 docs/
+
+# Python Virtual Environment & Caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Compiled HTML Pages & Assets (Model 2 Deployment)
+/index.html
+/join/
+/contact/
+/de/
+/fr/
+/it/
+/assets/style.css

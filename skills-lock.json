@@ -55,6 +55,12 @@
       "skillPath": "lean-startup/SKILL.md",
       "computedHash": "f7cea8a83600e4c0841a2711e16fd9e344661f990e0b414598f02a53f08f002f"
     },
+    "security-review": {
+      "source": "getsentry/skills",
+      "sourceType": "github",
+      "skillPath": "skills/security-review/SKILL.md",
+      "computedHash": "1eee1e41aa0a0e75dbbe0cac387e3d61bedf51af1888f184301a173731e6973e"
+    },
     "tdd": {
       "source": "mattpocock/skills",
       "sourceType": "github",

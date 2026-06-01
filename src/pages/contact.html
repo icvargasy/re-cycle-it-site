@@ -1,0 +1,111 @@
+<div class="form-page-container">
+  <div class="form-header-section">
+    <h1 class="form-page-title">{{contactTitle}}</h1>
+    <p class="form-page-subtitle">{{contactSubtitle}}</p>
+  </div>
+
+  <div class="wire-portal">
+    <!-- Success Message Container (hidden by default) -->
+    <div id="success-message" class="form-status-card success-card" style="display: none;" role="alert">
+      <div class="status-icon-wrapper success-icon-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="status-icon">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 class="status-title">Message Sent</h2>
+      <p class="status-text">Your message has been sent successfully. We appreciate you reaching out and will respond as soon as possible.</p>
+      <a href="{{NAV_LINK_HOME}}" class="wire-button btn-primary">Return to Homepage</a>
+    </div>
+
+    <!-- Error Message Container (hidden by default) -->
+    <div id="error-message" class="form-status-card error-card" style="display: none;" role="alert">
+      <div class="status-icon-wrapper error-icon-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="status-icon">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 class="status-title">Send Failed</h2>
+      <p class="status-text">We encountered an issue delivering your message. Please check your connection and try again.</p>
+      <button class="wire-button btn-primary" onclick="retrySubmit()">Try Again</button>
+    </div>
+
+    <!-- Loading Spinner Container (hidden by default) -->
+    <div id="loading-spinner" class="form-status-card loading-card" style="display: none;">
+      <div class="spinner"></div>
+      <p class="status-text">Sending your message...</p>
+    </div>
+
+    <!-- Main Contact Form -->
+    <form id="contact-form" action="https://docs.google.com/forms/d/e/1FAIpQLSehdjOCCRwS8d4gQ-_fUHnkrvvPSv7bxFw-_4KrGEWA6E3Ixw/formResponse" method="POST">
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="contactName">{{lblContactName}}</label>
+        <input type="text" id="contactName" name="entry.644482819" class="wire-input" placeholder="{{contactName}}" required />
+      </div>
+
+      <!-- Email Address -->
+      <div class="form-group">
+        <label for="contactEmail">{{lblContactEmail}}</label>
+        <input type="email" id="contactEmail" name="emailAddress" class="wire-input" placeholder="{{contactEmail}}" required />
+      </div>
+
+      <!-- Reason for Inquiry -->
+      <div class="form-group">
+        <label for="contactReason">{{lblContactReason}}</label>
+        <select id="contactReason" name="entry.316603916" class="wire-input select-input" required>
+          <option value="Sell or liquidate corporate inventory" id="optReason1" selected>{{optReason1}}</option>
+          <option value="Logistics or testing partnership" id="optReason2">{{optReason2}}</option>
+          <option value="Press or media inquiry" id="optReason3">{{optReason3}}</option>
+          <option value="General question" id="optReason4">{{optReason4}}</option>
+        </select>
+      </div>
+
+      <!-- Message Text -->
+      <div class="form-group">
+        <label for="contactMsg">{{lblContactMsg}}</label>
+        <textarea id="contactMsg" name="entry.896497500" class="wire-textarea" rows="5" placeholder="{{contactMsg}}" required></textarea>
+      </div>
+
+      <button type="submit" id="btnContactSubmit" class="wire-button btn-primary btn-submit">{{btnContactSubmit}}</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Handle Form Submission silently via Fetch with mode: 'no-cors'
+  const form = document.getElementById('contact-form');
+  const loader = document.getElementById('loading-spinner');
+  const successCard = document.getElementById('success-message');
+  const errorCard = document.getElementById('error-message');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    form.style.display = 'none';
+    loader.style.display = 'flex';
+    errorCard.style.display = 'none';
+
+    const formData = new FormData(form);
+
+    fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      mode: 'no-cors'
+    })
+    .then(() => {
+      loader.style.display = 'none';
+      successCard.style.display = 'flex';
+    })
+    .catch((err) => {
+      console.error('Submission error:', err);
+      loader.style.display = 'none';
+      errorCard.style.display = 'flex';
+    });
+  });
+
+  function retrySubmit() {
+    errorCard.style.display = 'none';
+    form.style.display = 'flex';
+  }
+</script>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="{{RELATIVE_PATH}}/assets/favicon.png">
+
+  <!-- Google Fonts Import -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Lexend:wght@300..600&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="{{RELATIVE_PATH}}/assets/style.css">
+
+  <!-- Language Detection & Persisted Theme Setup -->
+  <script>
+    // Theme initialization (prevents flash of white/dark)
+    (function() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+
+    // Language routing
+    (function() {
+      const supportedLangs = ['en', 'de', 'fr', 'it'];
+      let lang = localStorage.getItem('lang');
+      if (!lang) {
+        const browserLang = (navigator.language || navigator.userLanguage || '').substring(0, 2).toLowerCase();
+        lang = supportedLangs.includes(browserLang) ? browserLang : 'en';
+        localStorage.setItem('lang', lang);
+      }
+
+      const pageLang = document.documentElement.getAttribute('lang') || 'en';
+
+      if (lang !== pageLang) {
+        const currentPath = window.location.pathname;
+        const search = window.location.search;
+
+        // Extract segments to find current page name
+        const pathSegments = currentPath.split('/').filter(Boolean);
+        
+        // Check if hosted in a subdirectory (e.g. GitHub Pages /re-cycle-it/)
+        let repoSegment = '';
+        let startIdx = 0;
+        if (pathSegments.length > 0 && pathSegments[0] === 're-cycle-it') {
+          repoSegment = '/re-cycle-it';
+          startIdx = 1;
+        }
+
+        // Strip current language segment if present
+        let targetSegments = pathSegments.slice(startIdx);
+        if (targetSegments.length > 0 && supportedLangs.includes(targetSegments[0])) {
+          targetSegments = targetSegments.slice(1);
+        }
+
+        // Re-build clean destination path
+        let base = repoSegment;
+        if (lang !== 'en') {
+          base += '/' + lang;
+        }
+        
+        const pageSeg = targetSegments.join('/');
+        let newPath = base + (pageSeg ? '/' + pageSeg + '/' : '/') + search;
+        
+        newPath = newPath.replace(/\/+/g, '/');
+        if (!newPath.startsWith('/')) {
+          newPath = '/' + newPath;
+        }
+
+        // Perform redirection
+        window.location.replace(newPath);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="wire-nav">
+    <div class="logo-container">
+      <a href="{{NAV_LINK_HOME}}" class="logo-link">
+        <img class="logo-img" src="{{RELATIVE_PATH}}/assets/logo.png" alt="re-cycle-it logo" />
+        <span class="brand-name">re-cycle-it</span>
+      </a>
+    </div>
+    
+    <nav class="nav-menu" aria-label="Main Navigation">
+      <a href="{{NAV_LINK_HOME}}" class="nav-item {{NAV_ACTIVE_HOME}}">{{navHome}}</a>
+      <a href="{{NAV_LINK_JOIN}}" class="nav-item {{NAV_ACTIVE_JOIN}}">{{navJoin}}</a>
+      <a href="{{NAV_LINK_CONTACT}}" class="nav-item {{NAV_ACTIVE_CONTACT}}">{{navContact}}</a>
+      <a href="{{NAV_LINK_JOIN}}" class="wire-button btn-nav-cta">{{navBtnJoin}}</a>
+    </nav>
+
+    <div class="nav-controls">
+      <!-- Theme Switcher -->
+      <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <!-- SVG icons for light/dark state -->
+        <span class="theme-icon sun-icon">☀️</span>
+        <span class="theme-icon moon-icon">🌙</span>
+      </button>
+
+      <!-- Language Selector -->
+      <div class="lang-selector">
+        <a href="{{LANG_LINK_EN}}" class="lang-btn {{LANG_ACTIVE_EN}}" onclick="localStorage.setItem('lang', 'en')">EN</a>
+        <a href="{{LANG_LINK_DE}}" class="lang-btn {{LANG_ACTIVE_DE}}" onclick="localStorage.setItem('lang', 'de')">DE</a>
+        <a href="{{LANG_LINK_FR}}" class="lang-btn {{LANG_ACTIVE_FR}}" onclick="localStorage.setItem('lang', 'fr')">FR</a>
+        <a href="{{LANG_LINK_IT}}" class="lang-btn {{LANG_ACTIVE_IT}}" onclick="localStorage.setItem('lang', 'it')">IT</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="main-content" class="container">
+    {{CONTENT}}
+  </main>
+
+  <!-- Footer -->
+  <footer class="wire-footer">
+    <div class="footer-col">
+      <div class="logo-container">
+        <img class="logo-img" src="{{RELATIVE_PATH}}/assets/logo.png" alt="re-cycle-it logo" />
+        <span class="brand-name">re-cycle-it</span>
+      </div>
+      <p class="footer-desc">{{footerDesc}}</p>
+    </div>
+    <div class="footer-col footer-nav-col">
+      <h4 class="footer-heading">{{footerLinksTitle}}</h4>
+      <div class="footer-links">
+        <a href="{{NAV_LINK_HOME}}">{{navHome}}</a>
+        <a href="{{NAV_LINK_JOIN}}">{{navJoin}}</a>
+        <a href="{{NAV_LINK_CONTACT}}">{{navContact}}</a>
+      </div>
+      <p class="footer-copy">{{footerCopy}}</p>
+    </div>
+  </footer>
+
+  <!-- Core Layout Scripts -->
+  <script>
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    }
+  </script>
+</body>
+</html>
