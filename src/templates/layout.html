@@ -36,10 +36,18 @@
   <!-- Language Detection & Persisted Theme Setup -->
   <script>
     // Theme initialization (prevents flash of white/dark)
-    (function() {
-      const savedTheme = localStorage.getItem('theme') || 'light';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    })();
+  (function() {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    // Set correct favicon immediately on load
+    const favicon = document.querySelector('link[rel="icon"]');
+    if (favicon) {
+      const base = favicon.href.replace(/favicon(-dark)?\.png.*$/, '');
+      favicon.href = savedTheme === 'dark'
+        ? base + 'favicon-dark.png'
+        : base + 'favicon.png';
+    }
+  })();
 
     // Language routing
     (function() {
@@ -192,6 +200,14 @@
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
+      // Swap favicon to match theme
+      const favicon = document.querySelector('link[rel="icon"]');
+      if (favicon) {
+        const base = favicon.href.replace(/favicon(-dark)?\.png.*$/, '');
+        favicon.href = newTheme === 'dark'
+          ? base + 'favicon-dark.png'
+          : base + 'favicon.png';
+      }
     }
 
     function toggleMenu() {

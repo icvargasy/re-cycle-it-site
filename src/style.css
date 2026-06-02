@@ -163,6 +163,13 @@ p {
   width: auto;
 }
 
+/* Dark mode: swap to white-text logo variant via CSS content property */
+[data-theme="dark"] .logo-img {
+  content: url(logo-dark.png);
+}
+
+
+
 .brand-name {
   position: absolute;
   width: 1px;
@@ -199,6 +206,10 @@ p {
   color: var(--text-primary);
   background-color: var(--bg-tertiary);
   font-weight: 700;
+}
+
+.active-lang-text {
+  text-transform: uppercase;
 }
 
 .nav-controls {
