@@ -33,6 +33,30 @@
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="{{RELATIVE_PATH}}/assets/style.css">
 
+  <!-- Bulletproof Logo & Theme Display Rules (Bypasses caching issues and avoids CLS layout shift) -->
+  <style>
+    .logo-dark {
+      display: none !important;
+    }
+    .logo-light {
+      display: inline-block !important;
+    }
+    [data-theme="dark"] .logo-dark {
+      display: inline-block !important;
+    }
+    [data-theme="dark"] .logo-light {
+      display: none !important;
+    }
+    .logo-icon {
+      height: 22px !important;
+      width: 22px !important;
+    }
+    .logo-wordmark {
+      height: 13px !important;
+      width: 66px !important;
+    }
+  </style>
+
   <!-- Language Detection & Persisted Theme Setup -->
   <script>
     // Theme initialization (prevents flash of white/dark)
@@ -112,8 +136,10 @@
   <header class="wire-nav">
     <div class="logo-container">
       <a href="{{NAV_LINK_HOME}}" class="logo-link">
-        <img class="logo-img" src="{{RELATIVE_PATH}}/assets/logo.png" alt="re-cycle-it logo" />
-        <span class="brand-name">re-cycle-it</span>
+        <img class="logo-icon logo-light" src="{{RELATIVE_PATH}}/assets/logo_only.png" alt="re-cycle-it icon" width="22" height="22" />
+        <img class="logo-icon logo-dark" src="{{RELATIVE_PATH}}/assets/logo_only-dark.png" alt="re-cycle-it icon" width="22" height="22" />
+        <img class="logo-wordmark logo-light" src="{{RELATIVE_PATH}}/assets/brand_name_only.png" alt="re-cycle-it" width="66" height="13" />
+        <img class="logo-wordmark logo-dark" src="{{RELATIVE_PATH}}/assets/brand_name_only-dark.png" alt="re-cycle-it" width="66" height="13" />
       </a>
     </div>
     
@@ -176,8 +202,10 @@
   <footer class="wire-footer">
     <div class="footer-col">
       <div class="logo-container">
-        <img class="logo-img" src="{{RELATIVE_PATH}}/assets/logo.png" alt="re-cycle-it logo" />
-        <span class="brand-name">re-cycle-it</span>
+        <img class="logo-icon logo-light" src="{{RELATIVE_PATH}}/assets/logo_only.png" alt="re-cycle-it icon" width="22" height="22" />
+        <img class="logo-icon logo-dark" src="{{RELATIVE_PATH}}/assets/logo_only-dark.png" alt="re-cycle-it icon" width="22" height="22" />
+        <img class="logo-wordmark logo-light" src="{{RELATIVE_PATH}}/assets/brand_name_only.png" alt="re-cycle-it" width="66" height="13" />
+        <img class="logo-wordmark logo-dark" src="{{RELATIVE_PATH}}/assets/brand_name_only-dark.png" alt="re-cycle-it" width="66" height="13" />
       </div>
       <p class="footer-desc">{{footerDesc}}</p>
     </div>

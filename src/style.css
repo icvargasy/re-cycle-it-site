@@ -149,6 +149,7 @@ p {
 .logo-container {
   display: flex;
   align-items: center;
+  gap: 0.65rem;
 }
 
 .logo-link {
@@ -158,27 +159,32 @@ p {
   text-decoration: none;
 }
 
-.logo-img {
-  height: 26px;
-  width: auto;
+.logo-icon {
+  height: 22px;
+  width: 22px;
+  flex-shrink: 0;
 }
 
-/* Dark mode: swap to white-text logo variant via CSS content property */
-[data-theme="dark"] .logo-img {
-  content: url(logo-dark.png);
+.logo-wordmark {
+  height: 13px;
+  width: 66px;
 }
 
+/* Theme-specific logo visibility */
+.logo-dark {
+  display: none !important;
+}
 
+.logo-light {
+  display: inline-block !important;
+}
 
-.brand-name {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
+[data-theme="dark"] .logo-dark {
+  display: inline-block !important;
+}
+
+[data-theme="dark"] .logo-light {
+  display: none !important;
 }
 
 .nav-menu {

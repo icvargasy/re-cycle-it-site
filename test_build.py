@@ -101,8 +101,8 @@ def test_relative_asset_paths() -> None:
         link = soup.find("link", href=lambda h: h and "style.css" in h)
         assert link is not None
         assert link.get("href") == "./assets/style.css"
-        img = soup.find("img", class_="logo-img")
-        assert img.get("src") == "./assets/logo.png"
+        img = soup.find("img", class_="logo-icon")
+        assert img.get("src") == "./assets/logo_only.png"
 
     # Root Join (depth 1)
     with open("join/index.html", "r", encoding="utf-8") as f:
@@ -110,8 +110,8 @@ def test_relative_asset_paths() -> None:
         link = soup.find("link", href=lambda h: h and "style.css" in h)
         assert link is not None
         assert link.get("href") == "../assets/style.css"
-        img = soup.find("img", class_="logo-img")
-        assert img.get("src") == "../assets/logo.png"
+        img = soup.find("img", class_="logo-icon")
+        assert img.get("src") == "../assets/logo_only.png"
 
     # German Join (depth 2)
     with open("de/join/index.html", "r", encoding="utf-8") as f:
@@ -119,8 +119,8 @@ def test_relative_asset_paths() -> None:
         link = soup.find("link", href=lambda h: h and "style.css" in h)
         assert link is not None
         assert link.get("href") == "../../assets/style.css"
-        img = soup.find("img", class_="logo-img")
-        assert img.get("src") == "../../assets/logo.png"
+        img = soup.find("img", class_="logo-icon")
+        assert img.get("src") == "../../assets/logo_only.png"
 
 
 def test_form_fields_and_actions() -> None:
