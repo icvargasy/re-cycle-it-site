@@ -1224,3 +1224,244 @@ p {
     padding: 1.5rem;
   }
 }
+
+/* ===== REDESIGNED ABOUT NARRATIVE LAYOUT ===== */
+.about-narrative-section {
+  padding: 3rem 0 5rem 0;
+}
+
+.about-narrative-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.about-narrative-row {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  margin-bottom: 6rem;
+}
+
+.about-narrative-row.reverse {
+  grid-template-columns: 1fr 1.25fr;
+}
+
+.about-narrative-row.reverse .about-narrative-text {
+  grid-column: 2;
+}
+
+.about-narrative-row.reverse .about-narrative-aside {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.about-section-heading {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.about-narrative-text p {
+  font-size: 0.975rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+/* Elegant Quote styling */
+.about-blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 1.5rem 1.75rem;
+  margin: 0;
+  background: var(--bg-secondary);
+  border-radius: 0 6px 6px 0;
+}
+
+.blockquote-content {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.015em;
+}
+
+.blockquote-source {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-style: normal;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Independence Box styling */
+.independence-badge-box {
+  background: var(--selected-bg);
+  border: 1.5px solid var(--selected-border);
+  border-radius: 8px;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.independence-icon-wrapper {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  color: var(--accent);
+}
+
+.independence-svg {
+  width: 22px;
+  height: 22px;
+}
+
+.badge-box-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.badge-box-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 32ch;
+}
+
+/* Verification list styling */
+.about-standards-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-standards-list li {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.about-standards-list li strong {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.about-standards-list li span {
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Statistics Grid Section styling */
+.about-stats-section {
+  border-top: 1px solid var(--border);
+  padding-top: 5rem;
+  margin-top: 5rem;
+}
+
+.stats-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.stats-title {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.stats-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.stat-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color var(--transition-speed) var(--transition-timing);
+}
+
+.stat-card:hover {
+  border-color: var(--accent);
+}
+
+.stat-value {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Responsive Overrides for About Page */
+@media (max-width: 850px) {
+  .about-narrative-row,
+  .about-narrative-row.reverse {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-bottom: 4.5rem;
+  }
+  .about-narrative-row.reverse .about-narrative-text {
+    grid-column: 1;
+  }
+  .about-narrative-row.reverse .about-narrative-aside {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .about-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .stat-card {
+    padding: 2rem 1.5rem;
+  }
+  .about-stats-section {
+    padding-top: 3.5rem;
+    margin-top: 3.5rem;
+  }
+}
+

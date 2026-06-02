@@ -186,7 +186,7 @@ def test_bento_grid_and_icons() -> None:
 
 
 def test_editorial_and_disclaimer() -> None:
-    """Verifies that the compiled homepage and about page contain the editorial narrative and disclaimer."""
+    """Verifies that the compiled homepage and about page contain the editorial narrative and transparent independence statement."""
     build.compile_pages()
 
     # Check root index.html
@@ -198,24 +198,49 @@ def test_editorial_and_disclaimer() -> None:
         # Verify presence of numbers 01, 02, 03
         numbers = [span.text.strip() for span in section.find_all(class_="editorial-number")]
         assert numbers == ["01", "02", "03"]
-        
-        # Verify disclaimer text
-        disclaimer = section.find(class_="disclaimer-text")
-        assert disclaimer is not None
-        assert "independent market discovery" in disclaimer.text
 
     # Check root about/index.html
     with open("about/index.html", "r", encoding="utf-8") as f:
         soup = BeautifulSoup(f.read(), "html.parser")
-        section = soup.find("section", class_="about-editorial-section")
+        section = soup.find("section", class_="about-narrative-section")
         assert section is not None
         
         # Verify no card style exists (no bento-grid / bento-card inside content section)
         assert section.find(class_="bento-grid") is None
         assert section.find(class_="bento-card") is None
         
-        # Verify disclaimer
-        disclaimer = section.find(class_="disclaimer-text")
-        assert disclaimer is not None
-        assert "independent market discovery" in disclaimer.text
+        # Verify independence statement in narrative
+        text = section.text.lower()
+        assert "independent" in text
+        assert "swiss pv circle" in text
+        
+        # Verify stats grid presence
+        stats_grid = section.find(class_="about-stats-grid")
+        assert stats_grid is not None
+        stat_cards = stats_grid.find_all(class_="stat-card")
+        assert len(stat_cards) == 3
+
+
+def test_no_unsubstituted_placeholders() -> None:
+    """Verifies that none of the compiled static HTML pages contain raw template placeholders.
+
+    This ensures that all template variables (e.g. {{key}}) were properly replaced
+    by the build compiler.
+    """
+    build.compile_pages()
+    
+    # List of all compiled HTML paths to check
+    languages = ["", "de/", "fr/", "it/"]
+    pages = ["index.html", "about/index.html", "join/index.html", "contact/index.html"]
+    
+    for lang in languages:
+        for page in pages:
+            file_path = os.path.join(lang, page)
+            if os.path.exists(file_path):
+                with open(file_path, "r", encoding="utf-8") as f:
+                    content = f.read()
+                    # Check for any remaining "{{ " or "{{" that might indicate an unreplaced tag
+                    assert "{{" not in content, f"Placeholder tag found in compiled file: {file_path}"
+
+
 

@@ -12,9 +12,9 @@
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
       </div>
-      <h2 class="status-title">Message Sent</h2>
-      <p class="status-text">Your message has been sent successfully. We appreciate you reaching out and will respond as soon as possible.</p>
-      <a href="{{NAV_LINK_HOME}}" class="wire-button btn-primary">Return to Homepage</a>
+      <h2 class="status-title">{{statusSuccessTitleContact}}</h2>
+      <p class="status-text">{{statusSuccessTextContact}}</p>
+      <a href="{{NAV_LINK_HOME}}" class="wire-button btn-primary">{{statusReturnHome}}</a>
     </div>
 
     <!-- Error Message Container (hidden by default) -->
@@ -26,15 +26,15 @@
           <line x1="12" y1="16" x2="12.01" y2="16"></line>
         </svg>
       </div>
-      <h2 class="status-title">Send Failed</h2>
-      <p class="status-text">We encountered an issue delivering your message. Please check your connection and try again.</p>
-      <button class="wire-button btn-primary" onclick="retrySubmit()">Try Again</button>
+      <h2 class="status-title">{{statusErrorTitleContact}}</h2>
+      <p class="status-text">{{statusErrorTextContact}}</p>
+      <button class="wire-button btn-primary" onclick="retrySubmit()">{{statusTryAgain}}</button>
     </div>
 
     <!-- Loading Spinner Container (hidden by default) -->
     <div id="loading-spinner" class="form-status-card loading-card" style="display: none;">
       <div class="spinner"></div>
-      <p class="status-text">Sending your message...</p>
+      <p class="status-text">{{statusLoadingContact}}</p>
     </div>
 
     <!-- Main Contact Form -->

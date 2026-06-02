@@ -13,50 +13,88 @@
   </div>
 </section>
 
-<section class="about-editorial-section" aria-label="Our Circular Approach">
-  <div class="editorial-container">
-    <div class="editorial-narrative">
-      <!-- Section 1: The Challenge -->
-      <div class="editorial-block">
-        <div class="editorial-header">
-          <span class="editorial-number">01</span>
-          <h2 class="editorial-heading">{{aboutHeading1}}</h2>
-        </div>
-        <p class="editorial-text">{{aboutText1}}</p>
+<section class="about-narrative-section" aria-label="Our Origin and Independence">
+  <div class="about-narrative-container">
+    
+    <!-- Narrative Block 1: Inspiration & Scientific Roots -->
+    <div class="about-narrative-row">
+      <div class="about-narrative-text">
+        <h2 class="about-section-heading">{{aboutSection1Title}}</h2>
+        <p class="editorial-text">{{aboutSection1Text}}</p>
       </div>
-
-      <!-- Section 2: Quality Standards -->
-      <div class="editorial-block">
-        <div class="editorial-header">
-          <span class="editorial-number">02</span>
-          <h2 class="editorial-heading">{{aboutHeading2}}</h2>
-        </div>
-        <p class="editorial-text">{{aboutText2}}</p>
-      </div>
-
-      <!-- Section 3: Our Mission -->
-      <div class="editorial-block">
-        <div class="editorial-header">
-          <span class="editorial-number">03</span>
-          <h2 class="editorial-heading">{{aboutHeading3}}</h2>
-        </div>
-        <p class="editorial-text">{{aboutText3}}</p>
+      <div class="about-narrative-aside">
+        <blockquote class="about-blockquote">
+          <p class="blockquote-content">{{aboutSection1QuoteText}}</p>
+          <cite class="blockquote-source">{{aboutSection1QuoteSource}}</cite>
+        </blockquote>
       </div>
     </div>
 
-    <!-- Independence Disclaimer -->
-    <div class="editorial-disclaimer">
-      <div class="disclaimer-icon-col" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="disclaimer-icon">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="12" y1="16" x2="12" y2="12"/>
-          <line x1="12" y1="8" x2="12.01" y2="8"/>
-        </svg>
+    <!-- Narrative Block 2: Operational Independence -->
+    <div class="about-narrative-row reverse">
+      <div class="about-narrative-text">
+        <h2 class="about-section-heading">{{aboutSection2Title}}</h2>
+        <p class="editorial-text">{{aboutSection2Text}}</p>
       </div>
-      <div class="disclaimer-text-col">
-        <h3 class="disclaimer-title">Transparency &amp; Independence Statement</h3>
-        <p class="disclaimer-text">{{aboutDisclaimer}}</p>
+      <div class="about-narrative-aside">
+        <div class="independence-badge-box">
+          <div class="independence-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="independence-svg">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 11 2 2 4-4"/>
+            </svg>
+          </div>
+          <p class="badge-box-title">{{aboutSection2BadgeTitle}}</p>
+          <p class="badge-box-desc">{{aboutSection2BadgeDesc}}</p>
+        </div>
       </div>
     </div>
+
+    <!-- Narrative Block 3: Verification Standards -->
+    <div class="about-narrative-row">
+      <div class="about-narrative-text">
+        <h2 class="about-section-heading">{{aboutSection3Title}}</h2>
+        <p class="editorial-text">{{aboutSection3Text}}</p>
+      </div>
+      <div class="about-narrative-aside">
+        <ul class="about-standards-list">
+          <li>
+            <strong>{{aboutSection3ListTitle1}}</strong>
+            <span>{{aboutSection3ListText1}}</span>
+          </li>
+          <li>
+            <strong>{{aboutSection3ListTitle2}}</strong>
+            <span>{{aboutSection3ListText2}}</span>
+          </li>
+          <li>
+            <strong>{{aboutSection3ListTitle3}}</strong>
+            <span>{{aboutSection3ListText3}}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Statistical Highlights Section -->
+    <div class="about-stats-section">
+      <div class="stats-header">
+        <h2 class="stats-title">{{aboutStatsTitle}}</h2>
+        <p class="stats-subtitle">{{aboutStatsSubtitle}}</p>
+      </div>
+      <div class="about-stats-grid">
+        <div class="stat-card">
+          <span class="stat-value">{{aboutStat1Val}}</span>
+          <span class="stat-label">{{aboutStat1Lbl}}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">{{aboutStat2Val}}</span>
+          <span class="stat-label">{{aboutStat2Lbl}}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">{{aboutStat3Val}}</span>
+          <span class="stat-label">{{aboutStat3Lbl}}</span>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
